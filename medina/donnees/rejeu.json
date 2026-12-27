@@ -1,0 +1,316 @@
+[
+ {
+  "type": "pensee",
+  "texte": "Je connais les objets suspects et leur relation avec le crime, mais je manque de témoignages pour alimenter mon enquête."
+ },
+ {
+  "type": "action",
+  "libelle": "chercher dans les témoignages : coupure de courant",
+  "outil": "chercher_temoignages",
+  "arguments": {
+   "question": "Qui a coupé le courant dans la cave ?"
+  }
+ },
+ {
+  "type": "observation",
+  "outil": "chercher_temoignages",
+  "resume": "[D02] Rapport de l'électricien : Ce n'est pas une panne. Quelqu'un a baissé le disjoncteur à la main, dans la cave. La serrure de la cave est intacte : elle a été ouverte avec une clé.\n[D09] Plan ancien du souk : Un passage couvert relie la cour du Café El Jasmin à la cave de Dar El Yasmine. Il faut deux minutes à pied.\n[D04] Expertise de la clé : La clé en laiton ouvre la cave du palais. C'est une copie toute neuve. Elle porte le poinçon de l'Atelier Zitouna.",
+  "documents": [
+   "D02",
+   "D09",
+   "D04"
+  ],
+  "aretes": []
+ },
+ {
+  "type": "pensee",
+  "texte": "La clé en laiton est cruciale pour accéder à la cave. Je dois d'abord examiner cette clé."
+ },
+ {
+  "type": "action",
+  "libelle": "examiner l'indice : Clé en laiton",
+  "outil": "examiner_indice",
+  "arguments": {
+   "indice": "cle"
+  }
+ },
+ {
+  "type": "observation",
+  "outil": "examiner_indice",
+  "resume": "CLIP voit une clé (94%). Dossier : Clé en laiton ouvre Cave du palais ; Clé en laiton copiée par Atelier Zitouna.",
+  "documents": [
+   "D04"
+  ],
+  "aretes": [
+   {
+    "source": "cle",
+    "cible": "cave",
+    "relation": "ouvre",
+    "doc": "D04",
+    "phrase": "Clé en laiton ouvre Cave du palais"
+   },
+   {
+    "source": "cle",
+    "cible": "atelier",
+    "relation": "copiée par",
+    "doc": "D04",
+    "phrase": "Clé en laiton copiée par Atelier Zitouna"
+   }
+  ],
+  "clip": [
+   {
+    "etiquette": "key",
+    "nom": "une clé",
+    "score": 0.935
+   },
+   {
+    "etiquette": "pocket watch",
+    "nom": "une montre",
+    "score": 0.026
+   },
+   {
+    "etiquette": "ring",
+    "nom": "une bague",
+    "score": 0.012
+   }
+  ]
+ },
+ {
+  "type": "pensee",
+  "texte": "Je connais la clé en laiton et son origine. Je cherche les liens avec le suspect alibié."
+ },
+ {
+  "type": "action",
+  "libelle": "suivre les relations de : Clé en laiton",
+  "outil": "explorer_graphe",
+  "arguments": {
+   "entite": "cle"
+  }
+ },
+ {
+  "type": "observation",
+  "outil": "explorer_graphe",
+  "resume": "Piste vers Karim Loukil : Clé en laiton ouvre Cave du palais ; Café El Jasmin relié par un passage à Cave du palais ; Karim Loukil a joué au Café El Jasmin.\nPiste vers Karim Loukil : Clé en laiton copiée par Atelier Zitouna ; Atelier Zitouna a reçu la commande de Nader Ayari ; Nader Ayari demi-frère de Karim Loukil.",
+  "documents": [
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D09"
+  ],
+  "aretes": [
+   {
+    "source": "cle",
+    "cible": "cave",
+    "relation": "ouvre",
+    "doc": "D04",
+    "phrase": "Clé en laiton ouvre Cave du palais"
+   },
+   {
+    "source": "cafe",
+    "cible": "cave",
+    "relation": "relié par un passage à",
+    "doc": "D09",
+    "phrase": "Café El Jasmin relié par un passage à Cave du palais"
+   },
+   {
+    "source": "karim",
+    "cible": "cafe",
+    "relation": "a joué au",
+    "doc": "D07",
+    "phrase": "Karim Loukil a joué au Café El Jasmin"
+   },
+   {
+    "source": "cle",
+    "cible": "atelier",
+    "relation": "copiée par",
+    "doc": "D04",
+    "phrase": "Clé en laiton copiée par Atelier Zitouna"
+   },
+   {
+    "source": "atelier",
+    "cible": "nader",
+    "relation": "a reçu la commande de",
+    "doc": "D05",
+    "phrase": "Atelier Zitouna a reçu la commande de Nader Ayari"
+   },
+   {
+    "source": "nader",
+    "cible": "karim",
+    "relation": "demi-frère de",
+    "doc": "D06",
+    "phrase": "Nader Ayari demi-frère de Karim Loukil"
+   }
+  ]
+ },
+ {
+  "type": "pensee",
+  "texte": "Je connais la clé en laiton et son lien avec Karim Loukil. Son alibi doit être vérifié."
+ },
+ {
+  "type": "action",
+  "libelle": "vérifier l'alibi de : Karim Loukil",
+  "outil": "verifier_alibi",
+  "arguments": {
+   "suspect": "karim"
+  }
+ },
+ {
+  "type": "observation",
+  "outil": "verifier_alibi",
+  "resume": "Alibi de Karim Loukil (En concert au café) : NON confirmé à 22 h 12.\n[D06] Fiche d'état civil : Nader Ayari, luthier à Sousse. Famille : un demi-frère, Karim Loukil.\n[D07] Témoignage du serveur : Notre joueur d'oud, Karim, a commencé vers 21 h 30 au Café El Jasmin. Il a pris une longue pause, de 22 h 05 à 22 h 45. Pendant ce temps, je ne l'ai pas vu.\n[D08] Déposition de Karim Loukil : J'ai joué au Café El Jasmin toute la soirée, de 21 h 30 à 23 h, sans m'arrêter. Demandez à n'importe qui.\n[D11] Statuts d'association : Cordes et Lumière, association pour la musique traditionnelle. Président et seul signataire : Karim Loukil.",
+  "documents": [
+   "D06",
+   "D07",
+   "D08",
+   "D11"
+  ],
+  "aretes": [
+   {
+    "source": "nader",
+    "cible": "karim",
+    "relation": "demi-frère de",
+    "doc": "D06",
+    "phrase": "Nader Ayari demi-frère de Karim Loukil"
+   },
+   {
+    "source": "karim",
+    "cible": "cafe",
+    "relation": "a joué au",
+    "doc": "D07",
+    "phrase": "Karim Loukil a joué au Café El Jasmin"
+   },
+   {
+    "source": "association",
+    "cible": "karim",
+    "relation": "présidée par",
+    "doc": "D11",
+    "phrase": "Cordes et Lumière présidée par Karim Loukil"
+   }
+  ],
+  "confirme": false
+ },
+ {
+  "type": "pensee",
+  "texte": "Je connais la clé en laiton et son lien avec Karim Loukil. Son alibi est non confirmé. Chercher dans les témoignages pour l'argent versé."
+ },
+ {
+  "type": "action",
+  "libelle": "chercher dans les témoignages : argent versé",
+  "outil": "chercher_temoignages",
+  "arguments": {
+   "question": "Qui a versé de l'argent, et à qui ?"
+  }
+ },
+ {
+  "type": "observation",
+  "outil": "chercher_temoignages",
+  "resume": "[D08] Déposition de Karim Loukil : J'ai joué au Café El Jasmin toute la soirée, de 21 h 30 à 23 h, sans m'arrêter. Demandez à n'importe qui.\n[D05] Registre de l'Atelier Zitouna : 12 novembre : copie d'une clé en laiton d'après une empreinte. Commande passée et payée par Nader Ayari.\n[D02] Rapport de l'électricien : Ce n'est pas une panne. Quelqu'un a baissé le disjoncteur à la main, dans la cave. La serrure de la cave est intacte : elle a été ouverte avec une clé.",
+  "documents": [
+   "D08",
+   "D05",
+   "D02"
+  ],
+  "aretes": []
+ },
+ {
+  "type": "action",
+  "libelle": "classer les suspects avec le GCN",
+  "outil": "classer_suspects",
+  "arguments": {}
+ },
+ {
+  "type": "observation",
+  "outil": "classer_suspects",
+  "resume": "Classement du GCN : Karim Loukil 100%, Youssef Trabelsi 0%, Hédi Mabrouk 0%, Selma Karoui 0%, Inès Fourati 0%, Nour Belkadhi 0%, Aziz 0%. C'est un soupçon statistique, pas une preuve.",
+  "documents": [],
+  "aretes": [],
+  "classement": [
+   {
+    "suspect": "karim",
+    "score": 0.999
+   },
+   {
+    "suspect": "youssef",
+    "score": 0.001
+   },
+   {
+    "suspect": "hedi",
+    "score": 0.0
+   },
+   {
+    "suspect": "selma",
+    "score": 0.0
+   },
+   {
+    "suspect": "ines",
+    "score": 0.0
+   },
+   {
+    "suspect": "nour",
+    "score": 0.0
+   },
+   {
+    "suspect": "aziz",
+    "score": 0.0
+   }
+  ]
+ },
+ {
+  "type": "accusation",
+  "suspect": "karim",
+  "nom": "Karim Loukil",
+  "raisonnement": "Déposition de Karim Loukil : jouait au Café El Jasmin toute la soirée sans m'arrêter. Alibi NON confirmé à 22h12. Relié à l'indice Clé en laiton ouvrant Cave du palais. Famille avec Nader Ayari, demi-frère. Commande de clé en laiton payée par lui.",
+  "preuves": [
+   "D08",
+   "D06",
+   "D11",
+   "D02"
+  ],
+  "aretes": [
+   {
+    "source": "cle",
+    "cible": "cave",
+    "relation": "ouvre",
+    "doc": "D04",
+    "phrase": "Clé en laiton ouvre Cave du palais"
+   },
+   {
+    "source": "cafe",
+    "cible": "cave",
+    "relation": "relié par un passage à",
+    "doc": "D09",
+    "phrase": "Café El Jasmin relié par un passage à Cave du palais"
+   },
+   {
+    "source": "karim",
+    "cible": "cafe",
+    "relation": "a joué au",
+    "doc": "D07",
+    "phrase": "Karim Loukil a joué au Café El Jasmin"
+   },
+   {
+    "source": "cle",
+    "cible": "atelier",
+    "relation": "copiée par",
+    "doc": "D04",
+    "phrase": "Clé en laiton copiée par Atelier Zitouna"
+   },
+   {
+    "source": "atelier",
+    "cible": "nader",
+    "relation": "a reçu la commande de",
+    "doc": "D05",
+    "phrase": "Atelier Zitouna a reçu la commande de Nader Ayari"
+   },
+   {
+    "source": "nader",
+    "cible": "karim",
+    "relation": "demi-frère de",
+    "doc": "D06",
+    "phrase": "Nader Ayari demi-frère de Karim Loukil"
+   }
+  ],
+  "duree": 161.2
+ }
+]
