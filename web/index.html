@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar-TN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قضيّة المدينة · L'Affaire de la Médina</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./lib/three.module.js", "three/addons/": "./lib/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-scene="chargement" data-phase="titre">
+<canvas id="monde" aria-label="Scène 3D de l'enquête"></canvas>
+<div id="vignette"></div>
+<div id="rideau"><p dir="rtl">الليل طاح على تونس…</p></div>
+
+<section id="titre">
+  <h1><span dir="rtl">قضيّة المدينة</span></h1>
+  <p class="sur fr" lang="fr">L'Affaire de la Médina</p>
+  <p id="resume" dir="rtl"></p>
+  <p id="resume-fr" class="fr" lang="fr"></p>
+  <label dir="rtl">شنوّة اسمك؟ <input id="joueur" maxlength="18" autocomplete="off" placeholder="اسمك هنا"></label>
+  <div class="ligne centre">
+    <button class="principal" id="b-duel"><b dir="rtl">إنت ضدّ الذكاء الاصطناعي</b><small class="fr" lang="fr">Duel : vous contre l'IA</small></button>
+    <button id="b-libre"><b dir="rtl">لعب بلا وقت</b><small class="fr" lang="fr">Jeu libre</small></button>
+  </div>
+  <p class="fin fr" id="avertissement" lang="fr"></p>
+</section>
+
+<header id="barre">
+  <nav id="scenes" aria-label="Étapes de l'enquête">
+    <button data-vers="salle"><b dir="rtl">بلاصة السرقة</b><small class="fr" lang="fr">Scène du crime</small></button>
+    <button data-vers="galerie"><b dir="rtl">المشبوهين</b><small class="fr" lang="fr">Suspects</small></button>
+    <button data-vers="toile"><b dir="rtl">خيوط القضيّة</b><small class="fr" lang="fr">Toile et IA</small></button>
+  </nav>
+  <div id="chronos" hidden><div id="c-humain"><small></small><b>0:00</b></div><div id="c-ia"><small dir="rtl">الذكاء الاصطناعي</small><b>0:00</b></div></div>
+  <div>
+    <button id="b-aide"><b dir="rtl">عاونّي</b><small class="fr" lang="fr">Indice, + 15 s</small></button>
+    <button id="b-dossier"><b dir="rtl">الملفّ</b> <span id="n-dossier">0</span><small class="fr" lang="fr">Dossier</small></button>
+    <button id="b-options" aria-expanded="false" aria-controls="options"><b>⚙</b><small class="fr" lang="fr">Options</small></button>
+  </div>
+</header>
+<div id="options" class="panneau" lang="fr" hidden><button id="b-son" aria-pressed="false">Son coupé</button><button id="b-fr" aria-pressed="true">Sous-titres français</button><button id="b-leger" aria-pressed="false">Mode léger</button><button id="b-coulisses">Coulisses techniques</button><button id="b-debut">Recommencer</button></div>
+
+<div id="bulle" role="status" hidden><strong dir="rtl"></strong><p dir="rtl"></p><p class="fr" lang="fr"></p></div>
+
+<section id="p-salle" class="panneau bas-gauche">
+  <h2 dir="rtl">لوّج على الأدلّة: <span id="compte">0</span> من 6</h2>
+  <p dir="rtl">اضغط على حاجة تلمع. كي تحسّ روحك عرفت السارق، امشي للمشبوهين.</p>
+  <p class="fr" lang="fr">Cliquez sur un objet qui brille. Quand vous pensez savoir, allez voir les suspects.</p>
+  <div id="pastilles"></div>
+  <button class="principal" id="vers-suspects"><b dir="rtl">نحبّ نشوف المشبوهين</b><small class="fr" lang="fr">Voir les suspects</small></button>
+</section>
+<section id="fiche" class="panneau droite" hidden></section>
+
+<section id="radio" class="panneau droite">
+  <h2><i class="voyant"></i><span dir="rtl">راديو المفتّش بيرم</span></h2>
+  <div class="ligne"><button class="principal" id="lancer"><b dir="rtl">خلّي الذكاء الاصطناعي يخدم</b><small class="fr" lang="fr">En direct, 2 à 5 min</small></button><button id="rejouer"><b dir="rtl">إعادة سريعة</b><small class="fr" lang="fr">Rejeu, 30 s</small></button></div>
+  <ul id="outils"></ul>
+  <div id="ondes" aria-live="polite"></div>
+  <form id="question"><input name="texte" maxlength="200" minlength="3" required placeholder="Question en français : Qui a commandé la clé ?" aria-label="Question à l'inspecteur"><button dir="rtl">اسأل</button></form>
+</section>
+<section id="noeud" class="panneau bas-gauche" hidden></section>
+
+<section id="p-galerie">
+  <div id="cartes"></div>
+  <div class="ligne"><button id="noter"><b dir="rtl">اسأل الشبكة العصبيّة</b><small class="fr" lang="fr">Avis du GCN</small></button><p id="consigne"><span dir="rtl">اضغط على واحد باش يحكي، ومن بعد قول شكون السارق.</span><small class="fr" lang="fr">Cliquez pour faire parler, puis accusez.</small></p></div>
+</section>
+<section id="verdict" class="panneau" hidden></section>
+
+<dialog id="dossier"><button class="fermer" dir="rtl">سكّر</button><div></div></dialog>
+<dialog id="coulisses" lang="fr"><button class="fermer">Fermer</button><div></div></dialog>
+<div id="annonce" role="status"></div>
+</body>
+</html>
