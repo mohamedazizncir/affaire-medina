@@ -1,0 +1,278 @@
+{
+  "gcn": {
+    "affaires_test": 500,
+    "gcn": {
+      "top1": 0.966,
+      "mrr": 0.981
+    },
+    "sans_graphe": {
+      "top1": 0.33,
+      "mrr": 0.587
+    },
+    "plus_proche": {
+      "top1": 0.74
+    },
+    "hasard": {
+      "top1": 0.168
+    },
+    "affaire_du_jeu": {
+      "rang_du_coupable": 1,
+      "classement": [
+        {
+          "suspect": "karim",
+          "score": 0.999
+        },
+        {
+          "suspect": "youssef",
+          "score": 0.001
+        },
+        {
+          "suspect": "hedi",
+          "score": 0.0
+        },
+        {
+          "suspect": "selma",
+          "score": 0.0
+        },
+        {
+          "suspect": "ines",
+          "score": 0.0
+        },
+        {
+          "suspect": "nour",
+          "score": 0.0
+        },
+        {
+          "suspect": "aziz",
+          "score": 0.0
+        }
+      ]
+    }
+  },
+  "recherche": {
+    "questions": 10,
+    "tailles": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "rag": [
+      0.834,
+      0.917,
+      0.95,
+      0.95
+    ],
+    "graphrag": [
+      0.95,
+      0.95,
+      0.95,
+      1.0
+    ],
+    "detail": [
+      {
+        "question": "À quelle heure le courant a-t-il sauté ?",
+        "attendus": [
+          "D01"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Que contient le carnet rouge ?",
+        "attendus": [
+          "D16"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Où était Hédi Mabrouk pendant le vol ?",
+        "attendus": [
+          "D15"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Pourquoi la montre s'est-elle arrêtée ?",
+        "attendus": [
+          "D03"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Qui a allumé la bougie ?",
+        "attendus": [
+          "D18"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Quel suspect a un lien de famille avec la personne qui a commandé la clé en laiton ?",
+        "attendus": [
+          "D04",
+          "D05",
+          "D06"
+        ],
+        "rag": [
+          0.67,
+          0.67,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "À quel suspect l'argent de la Galerie Méridien a-t-il profité ?",
+        "attendus": [
+          "D10",
+          "D11"
+        ],
+        "rag": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "graphrag": [
+          0.5,
+          0.5,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "question": "Comment aller du Café El Jasmin au tableau électrique de la cave ?",
+        "attendus": [
+          "D02",
+          "D09"
+        ],
+        "rag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Quel musicien pouvait rejoindre la cave du palais sans être vu ?",
+        "attendus": [
+          "D07",
+          "D09"
+        ],
+        "rag": [
+          0.5,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "question": "Qui paie pour obtenir l'astrolabe, et par quelle association ?",
+        "attendus": [
+          "D10",
+          "D11",
+          "D12"
+        ],
+        "rag": [
+          0.67,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "graphrag": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "clip": {
+    "images": 30,
+    "top1": 0.933,
+    "erreurs": [
+      {
+        "image": "carnet_0.png",
+        "vu": "knife",
+        "score": 0.419
+      },
+      {
+        "image": "the_0.png",
+        "vu": "candle",
+        "score": 0.413
+      }
+    ]
+  }
+}
